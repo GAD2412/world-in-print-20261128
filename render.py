@@ -73,12 +73,12 @@ for y in (563, 730, 900):
 
 story(46, 404, "AFGHANISTAN  /  KUNAR", "Blast beside school",
       "Officials report 10 dead and 110 hurt.\nMost victims were children.", "AP  ·  PAJHWOK FOLLOW-UP", "health")
-story(531, 404, "UKRAINE  /  WAR", "Drone strikes kill at least 10",
-      "Ukrainian officials report civilian deaths.\nMoscow says it downed 1,246 drones.", "AP  ·  REUTERS  /  MOSCOW FIGURE IS A CLAIM", "flight")
+story(531, 404, "UKRAINE  /  WAR", "Deadly drone strikes",
+      "At least 10 civilians killed, officials say.\nMoscow says it downed 1,246 drones.", "AP  ·  REUTERS  /  MOSCOW FIGURE IS A CLAIM", "flight")
 story(46, 571, "AUSTRALIA  /  VICTORIA", "Coalition ends Labor era",
       "Jess Wilson is set to lead Victoria\nafter 12 years of Labor government.", "ABC NEWS", "ballot")
 story(531, 571, "UNITED STATES  /  RETAIL", "Online sales hit $13.1bn",
-      "Adobe reported Black Friday spending\nup about 11% year over year.", "ADOBE ANALYTICS VIA REUTERS  /  REPORTED NOV 28", "market")
+      "Black Friday spending rose\nup about 11% year over year.", "ADOBE ANALYTICS VIA REUTERS  /  REPORTED NOV 28", "market")
 story(46, 738, "SOUTH AFRICA  /  EASTERN CAPE", "A state funeral in eXesi",
       "South Africa honours its first woman\ndeputy president, Mlambo-Ngcuka.", "SOUTH AFRICAN PRESIDENCY", "flower")
 story(531, 738, "URUGUAY  /  LIBERTADORES", "Palmeiras take fourth title",
