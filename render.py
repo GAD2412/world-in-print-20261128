@@ -1,90 +1,181 @@
-"""Regenerate the original artwork on macOS with Pillow installed."""
+"""Draw the 28 November editorial plate using original vector-style scenes."""
 
+from functools import lru_cache
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+WIDTH = 1024
 FONTS = Path("/System/Library/Fonts/Supplemental")
-INK = "#172c2a"
-PAPER = "#f4f0e3"
-MUTED = "#465955"
-RULE = "#a5aca0"
-GOLD = "#e8be74"
+INK = "#142c2c"
+PAPER = "#f5eee0"
+CREAM = "#fff9ed"
+GREEN = "#225c53"
+RED = "#a33626"
+GOLD = "#ffd681"
+RULE = "#b3b4a1"
 
-im = Image.new("RGB", (1024, 1024), PAPER)
+im = Image.new("RGB", (WIDTH, WIDTH), PAPER)
 d = ImageDraw.Draw(im)
 
 
-def label(x, y, value, size, font="Arial Bold", fill=INK):
-    face = ImageFont.truetype(str(FONTS / (font + ".ttf")), size)
-    for line in value.splitlines():
-        assert x + face.getlength(line) <= 980, line
-    d.multiline_text((x, y), value, font=face, fill=fill, spacing=4)
+@lru_cache
+def font(family, size):
+    return ImageFont.truetype(str(FONTS / (family + ".ttf")), size)
 
 
-def symbol(x, y, kind, color):
-    scenarios = {
-        "ballot": [(1, 12), (10, 21), (28, 3)],
-        "health": [(14, 0), (14, 28)],
-        "flight": [(2, 24), (14, 3), (26, 24), (14, 18), (2, 24)],
-        "market": [(1, 28), (9, 19), (15, 23), (27, 7)],
-        "flower": [(4, 4), (24, 24), (14, 14), (24, 4), (4, 24)],
-        "cup": [(3, 2), (25, 2), (22, 14), (14, 19), (6, 14), (3, 2)],
-    }
-    d.line([(x + a, y + b) for a, b in scenarios[kind]], fill=color, width=4, joint="curve")
-    if kind == "health":
-        d.line((x, y + 14, x + 28, y + 14), fill=color, width=4)
-    if kind == "cup":
-        d.line((x + 14, y + 19, x + 14, y + 27), fill=color, width=4)
-        d.line((x + 6, y + 27, x + 22, y + 27), fill=color, width=4)
+def title(x, y, text, size, family="Arial Bold", fill=INK, limit=996):
+    face = font(family, size)
+    assert all(x + face.getlength(line) <= limit for line in text.splitlines()), text
+    d.multiline_text((x, y), text, font=face, fill=fill, spacing=1)
 
 
-def story(x, y, region, headline, body, source, icon):
-    symbol(x + 414, y + 5, icon, "#3d6c5d")
-    label(x, y, region, 18, fill="#31604f")
-    label(x, y + 29, headline, 32, "Georgia Bold")
-    label(x, y + 75, body, 22, "Arial", MUTED)
-    label(x, y + 130, source, 16, fill=MUTED)
+def scene(index):
+    """Create each conceptual illustration independently of the article type."""
+    palettes = [
+        ("#286459", "#87b69c"), ("#99604b", "#e7b37e"),
+        ("#263951", "#7798a1"), ("#713d56", "#cc8792"),
+        ("#345f76", "#86b8c0"), ("#225751", "#79aa82"),
+    ]
+    dark, light = palettes[index]
+    panel = Image.new("RGB", (312, 104), dark)
+    art = ImageDraw.Draw(panel)
+    art.ellipse((217, -45, 355, 93), fill=light)
+    art.ellipse((229, -33, 343, 81), outline=CREAM, width=1)
+    for step in range(5):
+        y = 74 + 7 * step
+        art.line((0, y, 312, y), fill=light, width=1)
+
+    if index == 0:  # Ballot dropping into a ballot box
+        art.polygon([(94, 53), (224, 53), (244, 68), (72, 68)], fill=CREAM)
+        art.rectangle((72, 68, 244, 104), fill="#193a38")
+        art.line((118, 60, 197, 60), fill=INK, width=4)
+        art.polygon([(119, 26), (163, 5), (188, 46), (145, 64)], fill=GOLD)
+        art.line([(141, 36), (150, 39), (160, 23)], fill=GREEN, width=4)
+        art.arc((26, 17, 90, 90), 210, 355, fill=CREAM, width=2)
+    elif index == 1:  # Hills and school windows, no reconstruction of the blast
+        art.polygon([(0, 59), (67, 23), (129, 65), (196, 29), (312, 67), (312, 104), (0, 104)], fill="#70483a")
+        art.rectangle((102, 52, 232, 104), fill=CREAM)
+        art.polygon([(88, 54), (167, 21), (244, 54)], fill="#522e2d")
+        for x in (114, 141, 192, 216):
+            art.rectangle((x, 65, x + 12, 81), fill="#99604b")
+        art.rectangle((158, 65, 180, 104), fill="#674a41")
+        art.line((37, 85, 81, 85), fill=GOLD, width=3)
+    elif index == 2:  # Night skyline and an abstract flight trace
+        for x, w, h in ((2, 36, 23), (44, 43, 39), (92, 30, 28), (128, 53, 44),
+                        (185, 30, 28), (220, 31, 37), (257, 51, 25)):
+            art.rectangle((x, 104-h, x+w, 104), fill="#14283a")
+            for window in range(x + 7, x + w - 3, 10):
+                art.rectangle((window, 112-h, window+3, 115-h), fill=GOLD)
+        art.arc((28, 1, 265, 110), 188, 313, fill=CREAM, width=2)
+        art.polygon([(181, 23), (216, 12), (204, 37), (200, 26)], fill=GOLD)
+    elif index == 3:  # Wedding canopy and lanterns
+        art.line((32, 19, 258, 42), fill=CREAM, width=2)
+        for x, y in ((44, 21), (68, 24), (221, 37), (245, 40)):
+            art.ellipse((x, y, x+10, y+14), fill=GOLD)
+        art.polygon([(75, 53), (153, 15), (235, 53)], fill=CREAM)
+        art.polygon([(75, 53), (113, 53), (94, 104), (75, 104)], fill="#d49eaa")
+        art.polygon([(197, 53), (235, 53), (235, 104), (215, 104)], fill="#d49eaa")
+        art.line((116, 91, 191, 91), fill=GOLD, width=4)
+        art.ellipse((141, 67, 153, 79), fill=CREAM)
+        art.ellipse((159, 67, 171, 79), fill=CREAM)
+    elif index == 4:  # Parliament silhouette and electoral shift
+        art.rectangle((60, 83, 252, 104), fill="#223c56")
+        art.polygon([(62, 83), (153, 44), (251, 83)], fill=CREAM)
+        art.rectangle((141, 31, 168, 51), fill=CREAM)
+        art.polygon([(140, 33), (155, 13), (170, 33)], fill=GOLD)
+        for x in (79, 113, 146, 181, 216):
+            art.rectangle((x, 82, x+7, 103), fill=CREAM)
+        art.line([(28, 59), (49, 47), (69, 51), (92, 31)], fill=GOLD, width=3)
+    else:  # Abstract stadium seen from above
+        art.rounded_rectangle((50, 10, 259, 104), 37, fill="#1d3933", outline=CREAM, width=3)
+        art.rounded_rectangle((65, 21, 244, 95), 25, outline="#c5cc9d", width=2)
+        art.rectangle((108, 30, 203, 87), fill="#71a26d", outline=CREAM, width=2)
+        art.line((155, 30, 155, 87), fill=CREAM, width=2)
+        art.ellipse((144, 48, 166, 70), outline=CREAM, width=2)
+        art.ellipse((166, 62, 178, 74), fill=GOLD)
+    return panel
 
 
-d.rectangle((0, 0, 1023, 12), fill="#31604f")
-label(46, 32, "SATURDAY  /  28 NOVEMBER 2026", 23)
-label(777, 34, "WORLD EDITION", 21, fill="#31604f")
-label(42, 66, "The World in Print", 85, "Georgia Bold")
-d.line((46, 176, 978, 176), fill=INK, width=3)
+cards = [
+    ("TAIWAN / ELECTIONS", "KMT keeps Taipei", "DPP wins back Taichung.\nThe six biggest cities split 3–3.", "REUTERS / CNA"),
+    ("AFGHANISTAN / KUNAR", "Blast beside school", "Officials report 10 dead and 110\nhurt, most of them children.", "AP / PAJHWOK"),
+    ("UKRAINE / WAR", "Drones kill civilians", "Officials report at least 10 dead.\nMoscow claims 1,246 interceptions.", "AP / REUTERS"),
+    ("MYANMAR / CIVIL WAR", "Airstrike hits wedding", "A wedding venue in Moe Bye\nwas hit amid deadly military raids.", "AFP / AP"),
+    ("AUSTRALIA / VICTORIA", "Labor loses Victoria", "Coalition ends 12 years of Labor\nrule. Jess Wilson is set to lead.", "ABC NEWS"),
+    ("URUGUAY / FOOTBALL", "Palmeiras win No. 4", "The Brazilian club beats Estudiantes\n1–0 in the Libertadores final.", "REUTERS / PALMEIRAS"),
+]
 
-d.rectangle((46, 195, 978, 381), fill=INK)
-label(66, 213, "TAIWAN  /  LOCAL ELECTIONS", 19, fill=GOLD)
-label(65, 247, "Taipei stays with KMT", 48, "Georgia Bold", PAPER)
-label(67, 313, "The ruling DPP retakes Taichung.", 27, "Arial", PAPER)
-label(67, 351, "REUTERS  ·  CENTRAL NEWS AGENCY", 15, fill=GOLD)
-d.line((648, 214, 648, 361), fill="#71877e", width=1)
-label(671, 214, "SIX LARGEST CITIES", 18, fill=GOLD)
-for index in range(6):
-    left = 672 + 47 * index
-    color = "#89b7d0" if index < 3 else "#8bc6a3"
-    d.rounded_rectangle((left, 251, left + 35, 291), radius=4, fill=color)
-label(674, 304, "3 KMT", 21, fill="#a5cde2")
-label(815, 304, "3 DPP", 21, fill="#a0d4b4")
+briefs = [
+    ("AMERICAS", [
+        ("US", "Black Friday online sales hit $13.1bn", "Reuters"),
+        ("US", "M5.0 quake shakes coastal California", "AP"),
+        ("MEXICO", "UN rapporteur arrives after Costa Rica bar", "Reuters"),
+        ("FALKLANDS", "Tribunal rejects bid to pause oil project", "AP"),
+        ("NEW YORK", "Macy’s 100th parade goes ahead", "AP"),
+    ]),
+    ("EUROPE, AFRICA & ISRAEL", [
+        ("ALBANIA", "Police and protesters clash in Tirana", "AP"),
+        ("UK", "Pensions agency confirms cyberattack", "Sky"),
+        ("S. AFRICA", "State funeral honours Mlambo-Ngcuka", "Presidency"),
+        ("RUGBY", "Wales beat Japan 40–10 in London", "AP"),
+        ("ISRAEL", "Netanyahu offers rival first turn as PM", "Reuters"),
+    ]),
+    ("ASIA, MIDEAST & OCEANIA", [
+        ("GAZA", "MSF says strike killed two of its staff", "MSF"),
+        ("SAUDI ARABIA", "Riyadh reports missile interceptions", "Reuters"),
+        ("CHINA", "Tiangong crews complete handover", "Xinhua"),
+        ("JAPAN", "Malinin wins NHK Trophy on the ice", "ISU"),
+        ("KAMCHATKA", "Deep quake reported off the peninsula", "NWS"),
+        ("AUSTRALIA", "Matildas beat Colombia 3–1", "Football Australia"),
+    ]),
+]
 
-d.line((510, 406, 510, 900), fill=RULE, width=1)
-for y in (563, 730, 900):
-    d.line((46, y, 978, y), fill=RULE, width=1)
+d.rectangle((0, 0, 1023, 122), fill=INK)
+title(34, 17, "THE WORLD IN PRINT", 27, fill=GOLD)
+story_count = len(cards) + sum(len(items) for _, items in briefs)
+title(699, 20, f"WORLD NEWS  /  {story_count} STORIES", 20, fill=CREAM)
+title(32, 46, "Saturday, 28 November 2026", 60, "Georgia Bold", CREAM)
 
-story(46, 404, "AFGHANISTAN  /  KUNAR", "Blast beside school",
-      "Officials report 10 dead and 110 hurt.\nMost victims were children.", "AP  ·  PAJHWOK FOLLOW-UP", "health")
-story(531, 404, "UKRAINE  /  WAR", "Deadly drone strikes",
-      "At least 10 civilians killed, officials say.\nMoscow says it downed 1,246 drones.", "AP  ·  REUTERS  /  MOSCOW FIGURE IS A CLAIM", "flight")
-story(46, 571, "AUSTRALIA  /  VICTORIA", "Coalition ends Labor era",
-      "Jess Wilson is set to lead Victoria\nafter 12 years of Labor government.", "ABC NEWS", "ballot")
-story(531, 571, "UNITED STATES  /  RETAIL", "Online sales hit $13.1bn",
-      "Black Friday spending rose\nup about 11% year over year.", "ADOBE ANALYTICS VIA REUTERS  /  REPORTED NOV 28", "market")
-story(46, 738, "SOUTH AFRICA  /  EASTERN CAPE", "A state funeral in eXesi",
-      "South Africa honours its first woman\ndeputy president, Mlambo-Ngcuka.", "SOUTH AFRICAN PRESIDENCY", "flower")
-story(531, 738, "URUGUAY  /  LIBERTADORES", "Palmeiras take fourth title",
-      "The Brazilian club beats Argentina’s\nEstudiantes 1–0 in Montevideo.", "REUTERS  ·  PALMEIRAS", "cup")
+for index, (value, caption) in enumerate([
+    ("3–3", "TAIWAN'S SIX BIGGEST CITIES"),
+    ("10 / 110", "KUNAR DEAD / INJURED"),
+    ("$13.1bn", "US ONLINE RETAIL"),
+    ("12 YEARS", "LABOR'S RUN IN VICTORIA"),
+]):
+    x = 34 + 245 * index
+    title(x, 133, value, 35, "Georgia Bold", RED)
+    title(x, 175, caption, 14)
+    if index:
+        d.line((x-13, 137, x-13, 191), fill=RULE, width=1)
 
-label(46, 921, "GAZA CITY   /   MSF says an Israeli strike killed two of its staff.", 26)
-label(46, 960, "MSF STATEMENT  ·  28 NOV  /  STRIKE ON 27 NOV LOCAL TIME", 17, fill=MUTED)
-d.rectangle((0, 1005, 1023, 1023), fill="#31604f")
+for index, (region, headline, body, source) in enumerate(cards):
+    x = 34 + index % 3 * 322
+    y = 205 + index // 3 * 228
+    d.rectangle((x, y, x+311, y+219), fill=CREAM)
+    im.paste(scene(index), (x, y))
+    title(x+10, y+112, region, 14, fill=GREEN, limit=x+304)
+    title(x+9, y+130, headline, 24, "Georgia Bold", limit=x+304)
+    title(x+10, y+159, body, 17, "Arial", limit=x+304)
+    title(x+10, y+202, source, 12, fill=RED, limit=x+304)
+
+d.rectangle((34, 664, 989, 697), fill=GREEN)
+title(46, 670, "AROUND THE WORLD", 19, fill=CREAM)
+title(745, 672, "REPORTS & RESULTS", 16, fill=CREAM)
+
+for index, (region, items) in enumerate(briefs):
+    x = 34 + index * 322
+    title(x+5, 710, region, 18, fill=GREEN)
+    if index:
+        d.line((x-5, 706, x-5, 955), fill=RULE, width=1)
+    for row, (place, headline, source) in enumerate(items):
+        y = 739 + row * 37
+        title(x+5, y, f"{place}  /  {source}", 13, fill=RED, limit=x+312)
+        title(x+5, y+17, headline, 15, limit=x+312)
+        d.line((x+5, y+35, x+307, y+35), fill=RULE)
+
+d.rectangle((0, 966, 1023, 1023), fill=INK)
+title(34, 976, "Illustrations are conceptual. Reports and results are dated 28 Nov unless noted in the source notes.", 16, fill=CREAM)
+title(34, 997, "Gaza strike: 27 Nov local. Black Friday: 27 Nov US local. Sources are listed with each item.", 14, fill=GOLD)
+
 im.save(Path(__file__).with_name("edition.png"), optimize=True)
