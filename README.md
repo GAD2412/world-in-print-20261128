@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261128/GAD2412/world-in-print-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 [![reward](https://make.fun/badge/news-image-20261128/GAD2412/world-in-print-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 
-The World in Print is an original editorial plate covering world news for Saturday, 28 November 2026. It uses six original illustrations, four headline figures and sixteen regional briefs with on-image source credits.
+The World in Print is an original editorial plate covering world news for Saturday, 28 November 2026. It uses thirteen original illustrations, four headline figures and twenty-five briefs with on-image source credits.
 
 ## Run it
 

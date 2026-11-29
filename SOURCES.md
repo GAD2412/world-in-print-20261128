@@ -27,3 +27,24 @@ All dates below are in 2026. The edition uses the local calendar date for events
 - **Japan · 28 Nov JST.** Ilia Malinin clinched the NHK Trophy in Tokyo on Saturday. His short program was on Friday. [ISU results, 28 Nov](https://results.isu.org/results/season2627/gpjpn2026/CAT001EN.htm) · [NBC Sports, 28 Nov](https://www.nbcsports.com/olympics/news/ilia-malinin-nhk-trophy-2026)
 - **Kamchatka · 28 Nov UTC, 29 Nov local.** The offshore earthquake occurred at 13:15 UTC and was reported that day by the Pacific Tsunami Warning Center. [GDACS, 28 Nov UTC](https://www.gdacs.org/gts.aspx?eventid=1579763&eventtype=EQ) · [IGES, time zone cross-check](https://iges.am/2026/11/28/earthquake-kamchatka-november-2026/)
 - **Canberra · 28 Nov AEDT.** Australia beat Colombia 3–1 in women’s football in Steph Catley’s 150th international appearance. [Football Australia, 28 Nov](https://matildas.com.au/news/commbank-matildas-defeat-colombia-3-1-steph-catleys-150th-game)
+
+## Expanded edition
+
+The additions below use dispatches dated 28 November 2026 unless otherwise noted. The Germany item is a Saturday warning for Sunday. The France credit item covers Saturday's reporting and ministerial response to Friday's move.
+
+- Peru and Ecuador. [Flooding and evacuations · Euronews](https://www.euronews.com/2026/11/28/floods-hit-peru-and-ecuador-as-powerful-el-nino-brings-torrential-rain)
+- United States. [OpenAI countersuit against Apple · Euronews](https://www.euronews.com/2026/11/28/openai-and-apple-accuse-each-other-of-committing-trade-secret-theft-openai-countersues)
+- Canada and China. [Canadian women's relay wins in Shanghai · Speed Skating Canada](https://speedskating.ca/womens-relay-team-back-on-top-of-world-tour-podium-with-victory-in-shanghai/)
+- Spain. [Campaigns observe day of reflection · Euronews](https://www.euronews.com/2026/11/28/spain-heads-into-decisive-election-as-campaigning-falls-silent)
+- France. [Credit outlook and economy minister's response · Euronews](https://www.euronews.com/2026/11/28/frances-credit-outlook-cut-to-negative-by-sp-economy-minister-calls-it-warning)
+- Greece. [Migrant deaths and arrivals · Euronews](https://www.euronews.com/2026/11/28/two-migrants-die-as-more-than-1100-reach-greek-islands-in-two-days)
+- Spain. [Diesel tanker tow · Euronews](https://www.euronews.com/2026/11/28/capsized-tanker-carrying-7000-tonnes-of-diesel-in-spain-to-be-towed-immediately-amid-spill)
+- Germany. [Black ice warning for Sunday · Euronews](https://www.euronews.com/2026/11/28/black-ice-warning-in-germany-as-freezing-rain-hits-on-first-sunday-of-advent)
+- France. [Police search in leak investigation · Euronews](https://www.euronews.com/2026/11/28/police-search-home-of-marine-le-pen-aide-as-part-of-probe-into-interior-ministry-leaks-to-)
+- Dubai. [Argentina defeats South Africa in rugby sevens · IOL](https://iol.co.za/sport/rugby/2026-11-28-gonzalez-hat-trick-sinks-blitzboks-in-dubai-svns-opener/)
+- Europe. [Marches in Austria, France and Italy · Euronews](https://www.euronews.com/2026/11/28/demonstrators-in-austria-france-and-italy-rally-to-end-violence-against-women)
+- Global. [Amazon labour protests · Euronews](https://www.euronews.com/2026/11/28/amazon-workers-rally-for-global-labour-strike-across-20-countries-on-black-friday)
+- Russia. [Perm flag-raising ceremony · Euronews](https://www.euronews.com/video/2026/11/28/putin-unveils-russias-newest-nuclear-powered-submarine)
+- Russia. [Air force officer faces bribery charge · Euronews](https://www.euronews.com/2026/11/28/russia-charges-air-force-deputy-chief-with-taking-large-bribe)
+- Spain. [Valencia sprint result · MotoGP](https://www.motogp.com/en/news/2026/11/28/motogp-tissot-sprint-bezzecchi-sur-une-autre-planete-a-valence/1268367) and [Reuters](https://www.reuters.com/sports/valencia-sprint-delayed-after-marquezs-bike-catches-fire-2026-11-28/)
+- London. [Saatchi Gallery exhibition reported Saturday · Euronews](https://www.euronews.com/2026/11/28/ping-pongonomics-can-table-tennis-bring-strangers-together-to-talk-about-the-art-of-play)
